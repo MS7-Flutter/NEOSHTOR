@@ -1,4 +1,4 @@
--- Supabase Database Schema for NEOSHTORI Curtain App
+-- Supabase Database Schema for NeoShtor Curtain App
 -- Dedicates Catalog Table architecture with Multi-language support
 
 -- ============================================

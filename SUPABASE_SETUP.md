@@ -1,4 +1,4 @@
-# Supabase Setup Guide - NEOSHTORI Curtain App
+# Supabase Setup Guide - NeoShtor Curtain App
 
 ## Overview
 This guide will help you set up Supabase as the backend for your curtain catalog. The app fetches curtain products from Supabase dynamically, allowing you to manage products without app updates.
