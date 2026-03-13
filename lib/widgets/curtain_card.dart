@@ -1,19 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../core/theme/app_colors.dart';
+
 import '../core/utils/app_localizations.dart';
+
+import '../core/theme/theme_provider.dart';
 import '../services/supabase_service.dart';
 import '../screens/catalog/detail_screen.dart';
 
 class CurtainCard extends StatelessWidget {
   final CurtainStyle style;
-  final VoidCallback? onSwitchToCalculator;
+  final Function(CurtainStyle? style)? onSwitchToCalculator;
 
   const CurtainCard({Key? key, required this.style, this.onSwitchToCalculator}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     final languageCode = AppLocale.of(context).languageCode;
+    final colors = ThemeProvider.of(context).colors;
+
     return GestureDetector(
       onTap: () {
         Navigator.push(context, MaterialPageRoute(builder: (context) => DetailScreen(style: style, languageCode: languageCode, onSwitchToCalculator: onSwitchToCalculator)));
@@ -24,7 +28,7 @@ class CurtainCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.35),
+              color: colors.primary.withOpacity(0.10),
               blurRadius: 16,
               offset: const Offset(0, 6),
               spreadRadius: 0,
@@ -40,8 +44,8 @@ class CurtainCard extends StatelessWidget {
                 style.imageUrl,
                 fit: BoxFit.cover,
                 errorBuilder: (_, __, ___) => Container(
-                  color: AppColors.cardBg,
-                  child: Icon(Icons.image, size: 50, color: Colors.white.withOpacity(0.2)),
+                  color: colors.cardBg,
+                  child: Icon(Icons.image, size: 50, color: colors.textSecondary.withOpacity(0.3)),
                 ),
               ),
               Container(
@@ -93,9 +97,9 @@ class CurtainCard extends StatelessWidget {
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                             decoration: BoxDecoration(
-                              color: AppColors.secondary.withOpacity(0.25),
+                              color: colors.secondary.withOpacity(0.25),
                               borderRadius: BorderRadius.circular(10),
-                              border: Border.all(color: AppColors.secondary.withOpacity(0.45), width: 1),
+                              border: Border.all(color: colors.secondary.withOpacity(0.45), width: 1),
                             ),
                             child: Text(
                               '\$${style.priceUSD.toStringAsFixed(0)}/m',

@@ -31,6 +31,7 @@ flutter:
 
   assets:
     - assets/logo.png
+    - assets/logo_light.png
     - .env
 
 
@@ -39,4 +40,3 @@ flutter_launcher_icons:
   android: "launcher_icon"
   ios: true
   image_path: "assets/logo.png"
-

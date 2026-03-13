@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/theme_provider.dart';
 import '../../core/utils/app_localizations.dart';
 import '../../widgets/common/top_snackbar.dart';
 
@@ -19,31 +20,33 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final locale = AppLocale.of(context);
     final loc = AppLocalizations(locale.languageCode);
 
+    final colors = ThemeProvider.of(context).colors;
+
     await showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: AppColors.cardBg,
-        title: Text(loc.t('select_language'), style: const TextStyle(color: Colors.white)),
+        backgroundColor: colors.cardBg,
+        title: Text(loc.t('select_language'), style: TextStyle(color: colors.textPrimary)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _buildLanguageOption('🇬🇧 English', 'en'),
+            _buildLanguageOption('🇬🇧 English', 'en', colors),
             const SizedBox(height: 10),
-            _buildLanguageOption('🇷🇺 Русский', 'ru'),
+            _buildLanguageOption('🇷🇺 Русский', 'ru', colors),
             const SizedBox(height: 10),
-            _buildLanguageOption('🇺🇿 O\'zbek', 'uz'),
+            _buildLanguageOption('🇺🇿 O\'zbek', 'uz', colors),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildLanguageOption(String label, String code) {
+  Widget _buildLanguageOption(String label, String code, AppColorScheme colors) {
     final locale = AppLocale.of(context);
     return ListTile(
-      title: Text(label, style: const TextStyle(color: Colors.white)),
-      tileColor: locale.languageCode == code ? AppColors.secondary.withOpacity(0.3) : Colors.transparent,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10), side: BorderSide(color: locale.languageCode == code ? AppColors.secondary : Colors.transparent)),
+      title: Text(label, style: TextStyle(color: colors.textPrimary)),
+      tileColor: locale.languageCode == code ? colors.secondary.withOpacity(0.3) : Colors.transparent,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10), side: BorderSide(color: locale.languageCode == code ? colors.secondary : Colors.transparent)),
       onTap: () {
         locale.setLanguage(code);
         Navigator.pop(context);
@@ -67,7 +70,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            backgroundColor: AppColors.secondary,
+            backgroundColor: ThemeProvider.of(context).colors.secondary,
             content: Text('${AppLocalizations(AppLocale.of(context).languageCode).t('contact_us')}: $phoneNumber'),
           ),
         );
@@ -79,6 +82,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     final locale = AppLocale.of(context);
     final loc = AppLocalizations(locale.languageCode);
+    final theme = ThemeProvider.of(context);
+    final colors = theme.colors;
 
     return CustomScrollView(
       slivers: [
@@ -94,20 +99,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         padding: const EdgeInsets.all(22),
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
-                            colors: [AppColors.secondary.withOpacity(0.85), AppColors.accent.withOpacity(0.8)],
+                            colors: [colors.secondary.withOpacity(0.85), colors.accent.withOpacity(0.8)],
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
                           ),
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(
-                              color: AppColors.secondary.withOpacity(0.35),
+                              color: colors.secondary.withOpacity(0.35),
                               blurRadius: 20,
                               offset: const Offset(0, 6),
                             ),
                           ],
                         ),
-                        child: const Icon(Icons.settings_rounded, size: 52, color: Colors.white),
+                        child: Icon(Icons.settings_rounded, size: 52, color: colors.textPrimary),
                       ),
                       const SizedBox(height: 18),
                       Text(
@@ -115,7 +120,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         style: GoogleFonts.montserrat(
                           fontSize: 26,
                           fontWeight: FontWeight.w700,
-                          color: Colors.white,
+                          color: colors.textPrimary,
                           letterSpacing: -0.3,
                         ),
                       ),
@@ -123,8 +128,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                 ),
                 const SizedBox(height: 36),
-                _buildOption(Icons.language_rounded, loc.t('language_settings'), locale.languageCode.toUpperCase(), _showLanguageDialog),
-                _buildOption(Icons.phone_rounded, loc.t('contact_us'), '+998 98 123 00 94', () => _makePhoneCall('+998981230094')),
+                _buildThemeToggle(loc, theme, colors),
+                _buildOption(Icons.language_rounded, loc.t('language_settings'), locale.languageCode.toUpperCase(), _showLanguageDialog, colors),
+                _buildOption(Icons.phone_rounded, loc.t('contact_us'), '+998 98 123 00 94', () => _makePhoneCall('+998981230094'), colors),
               ],
             ),
           ),
@@ -132,7 +138,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         SliverFillRemaining(
           hasScrollBody: false,
           child: Padding(
-            padding: const EdgeInsets.only(bottom: 24),
+            padding: const EdgeInsets.only(bottom: 120),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
@@ -142,7 +148,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   style: GoogleFonts.montserrat(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
-                    color: Colors.white.withOpacity(0.3),
+                    color: colors.textSecondary.withOpacity(0.4),
                     letterSpacing: 4,
                   ),
                 ),
@@ -152,7 +158,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   style: GoogleFonts.inter(
                     fontSize: 11,
                     fontWeight: FontWeight.w500,
-                    color: Colors.white.withOpacity(0.2),
+                    color: colors.textSecondary.withOpacity(0.3),
                     letterSpacing: 0.5,
                   ),
                 ),
@@ -165,7 +171,63 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
-  Widget _buildOption(IconData icon, String title, String subtitle, VoidCallback onTap) {
+  Widget _buildThemeToggle(AppLocalizations loc, ThemeProvider theme, AppColorScheme colors) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+        decoration: BoxDecoration(
+          color: colors.cardBg,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: colors.secondary.withOpacity(0.12)),
+          boxShadow: [BoxShadow(color: colors.primary.withOpacity(0.06), blurRadius: 10, offset: const Offset(0, 4))],
+        ),
+        child: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(11),
+              decoration: BoxDecoration(
+                color: colors.secondary.withOpacity(0.15),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Icon(
+                theme.isDarkMode ? Icons.dark_mode_rounded : Icons.light_mode_rounded,
+                color: colors.secondary,
+                size: 24,
+              ),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    theme.isDarkMode ? loc.t('dark_mode') : loc.t('light_mode'),
+                    style: GoogleFonts.inter(
+                      color: colors.textPrimary,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 16,
+                      letterSpacing: 0.2,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Switch(
+              value: theme.isDarkMode,
+              onChanged: (_) => theme.toggleTheme(),
+              activeColor: colors.secondary,
+              activeTrackColor: colors.secondary.withOpacity(0.3),
+              inactiveThumbColor: colors.textSecondary.withOpacity(0.5),
+              inactiveTrackColor: colors.primary.withOpacity(0.1),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildOption(IconData icon, String title, String subtitle, VoidCallback onTap, AppColorScheme colors) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Material(
@@ -176,20 +238,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
             decoration: BoxDecoration(
-              color: AppColors.cardBg,
+              color: colors.cardBg,
               borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: AppColors.secondary.withOpacity(0.12)),
-              boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.2), blurRadius: 10, offset: const Offset(0, 4))],
+              border: Border.all(color: colors.secondary.withOpacity(0.12)),
+              boxShadow: [BoxShadow(color: colors.primary.withOpacity(0.06), blurRadius: 10, offset: const Offset(0, 4))],
             ),
             child: Row(
               children: [
                 Container(
                   padding: const EdgeInsets.all(11),
                   decoration: BoxDecoration(
-                    color: AppColors.secondary.withOpacity(0.15),
+                    color: colors.secondary.withOpacity(0.15),
                     borderRadius: BorderRadius.circular(14),
                   ),
-                  child: Icon(icon, color: AppColors.secondary, size: 24),
+                  child: Icon(icon, color: colors.secondary, size: 24),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
@@ -199,7 +261,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       Text(
                         title,
                         style: GoogleFonts.inter(
-                          color: Colors.white,
+                          color: colors.textPrimary,
                           fontWeight: FontWeight.w600,
                           fontSize: 16,
                           letterSpacing: 0.2,
@@ -210,7 +272,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         Text(
                           subtitle,
                           style: GoogleFonts.inter(
-                            color: Colors.white.withOpacity(0.5),
+                            color: colors.textSecondary,
                             fontSize: 13,
                             fontWeight: FontWeight.w500,
                           ),
@@ -219,7 +281,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ],
                   ),
                 ),
-                Icon(Icons.arrow_forward_ios_rounded, color: Colors.white.withOpacity(0.25), size: 16),
+                Icon(Icons.arrow_forward_ios_rounded, color: colors.textSecondary.withOpacity(0.45), size: 16),
               ],
             ),
           ),
