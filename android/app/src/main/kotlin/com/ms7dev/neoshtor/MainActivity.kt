@@ -1,4 +1,4 @@
-package com.example.curtainapp
+package com.ms7dev.neoshtor
 
 import io.flutter.embedding.android.FlutterActivity
 

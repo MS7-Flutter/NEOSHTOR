@@ -111,17 +111,6 @@ class CurtainCard extends StatelessWidget {
                               ),
                             ),
                           ),
-                          const SizedBox(width: 8),
-/*
-                          Text(
-                            '${(style.priceUSD * 12500 / 1000).toStringAsFixed(0)}k UZS',
-                            style: GoogleFonts.inter(
-                              color: Colors.white.withOpacity(0.65),
-                              fontSize: 11,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-*/
                         ],
                       ),
                     ],

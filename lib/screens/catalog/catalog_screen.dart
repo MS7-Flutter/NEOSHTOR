@@ -103,38 +103,33 @@ class _CatalogScreenState extends State<CatalogScreen> {
     final isSelected = _selectedCatalogId == catalogId;
     return Padding(
       padding: const EdgeInsets.only(right: 10),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: () => setState(() => _selectedCatalogId = catalogId),
-          borderRadius: BorderRadius.circular(16),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-            decoration: BoxDecoration(
-              gradient: isSelected
-                  ? LinearGradient(
-                colors: [colors.secondary, colors.secondary.withOpacity(0.85)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              )
-                  : null,
-              color: isSelected ? null : colors.cardBg.withOpacity(0.6),
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                color: isSelected ? colors.secondary : colors.primary.withOpacity(0.08),
-                width: isSelected ? 1.5 : 1,
-              ),
-              boxShadow: isSelected ? [BoxShadow(color: colors.secondary.withOpacity(0.25), blurRadius: 10, offset: const Offset(0, 3))] : null,
+      child: GestureDetector(
+        onTap: () => setState(() => _selectedCatalogId = catalogId),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+          decoration: BoxDecoration(
+            gradient: isSelected
+                ? LinearGradient(
+              colors: [colors.secondary, colors.secondary.withOpacity(0.85)],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            )
+                : null,
+            color: isSelected ? null : colors.cardBg.withOpacity(0.6),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(
+              color: isSelected ? colors.secondary : colors.primary.withOpacity(0.08),
+              width: isSelected ? 1.5 : 1,
             ),
-            child: Text(
-              label,
-              style: GoogleFonts.inter(
-                color: isSelected ? Colors.white : colors.textPrimary.withOpacity(0.75),
-                fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
-                fontSize: 13,
-                letterSpacing: 0.2,
-              ),
+            boxShadow: isSelected ? [BoxShadow(color: colors.secondary.withOpacity(0.25), blurRadius: 10, offset: const Offset(0, 3))] : null,
+          ),
+          child: Text(
+            label,
+            style: GoogleFonts.inter(
+              color: isSelected ? Colors.white : colors.textPrimary.withOpacity(0.75),
+              fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+              fontSize: 13,
+              letterSpacing: 0.2,
             ),
           ),
         ),

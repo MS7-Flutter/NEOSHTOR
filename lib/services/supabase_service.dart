@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Catalog Model - Multi-language support
@@ -87,7 +88,7 @@ class CurtainService {
             .toList();
       } catch (e) {
         attempts++;
-        print('⚠️ Error fetching catalogs (Attempt $attempts): $e');
+        debugPrint('Error fetching catalogs (Attempt $attempts): $e');
         if (attempts >= 2) return [];
         await Future.delayed(const Duration(milliseconds: 500)); // Wait before retry
       }
@@ -111,7 +112,7 @@ class CurtainService {
             .toList();
       } catch (e) {
         attempts++;
-        print('⚠️ Error fetching curtain styles (Attempt $attempts): $e');
+        debugPrint('Error fetching curtain styles (Attempt $attempts): $e');
         if (attempts >= 2) return [];
         await Future.delayed(const Duration(milliseconds: 500)); // Wait before retry
       }

@@ -41,17 +41,17 @@ class AppColors {
   );
 
   // ═══════════════════════════════════════════
-  //  DARK THEME  (original navy)
+  //  DARK THEME  (navy blue)
   // ═══════════════════════════════════════════
   static const dark = AppColorScheme(
-    primary: Color(0xFF60A5FA), // Bright blue for active/selection
-    secondary: Color(0xFF3B82F6), // Core accent blue
-    accent: Color(0xFF10B981), // Emerald accent
-    background: Color(0xFF0A0C10), // Deep blue-black
-    cardBg: Color(0xFF161B22), // Deep grey-blue for cards
-    surface: Color(0xFF161B22),
-    textPrimary: Color(0xFFF8FAFC), // Off-white
-    textSecondary: Color(0xFF94A3B8), // Slate grey
+    primary: Color(0xFF7EB6FF), // Soft sky-blue for active/selection
+    secondary: Color(0xFF5B9BF6), // Core accent blue
+    accent: Color(0xFFE8985A), // Warm peach accent (matches light theme)
+    background: Color(0xFF293656), // Navy blue base
+    cardBg: Color(0xFF32466B), // Navy for cards
+    surface: Color(0xFF3A5078), // Slightly lighter navy for surfaces
+    textPrimary: Color(0xFFF0F4FA), // Soft white
+    textSecondary: Color(0xFF9AADCA), // Muted blue-grey
     brightness: Brightness.dark,
   );
 }

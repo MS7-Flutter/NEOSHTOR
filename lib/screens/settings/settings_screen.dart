@@ -154,7 +154,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  '© 2023 All Rights Reserved',
+                  '© 2025 MS7 DEV. All Rights Reserved',
                   style: GoogleFonts.inter(
                     fontSize: 11,
                     fontWeight: FontWeight.w500,

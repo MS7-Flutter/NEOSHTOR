@@ -27,10 +27,9 @@ void main() async {
       url: dotenv.env['SUPABASE_URL'] ?? '',
       anonKey: dotenv.env['SUPABASE_ANON_KEY'] ?? '',
     );
-    print('✅ Supabase initialized - ready to fetch curtain catalog');
+    debugPrint('Supabase initialized successfully');
   } catch (e) {
-    print('⚠️ Supabase initialization failed: $e');
-    print('Please check your .env file has correct credentials');
+    debugPrint('Supabase initialization failed: $e');
   }
   
   runApp(const CurtainDesignApp());
