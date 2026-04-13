@@ -29,6 +29,16 @@ This guide will help you set up Supabase as the backend for your curtain catalog
 
 This creates the `curtain_styles` table with sample data.
 
+### Existing Projects: Add Thumbnail Support Safely
+
+If your project already has data, do **not** rerun the full schema above because it drops and recreates tables.
+
+1. Open a new SQL query in Supabase
+2. Copy [`supabase_thumbnail_migration.sql`](file:///Users/macbook/StudioProjects/curtainapp/supabase_thumbnail_migration.sql)
+3. Run it once
+
+This adds an optional `thumbnail_path` column so the app can use smaller images in the catalog grid.
+
 ---
 
 ## Step 3: Set Up Image Storage
@@ -55,6 +65,15 @@ This creates the `curtain_styles` table with sample data.
 
 > **Note:** The sample data uses these filenames. You can change them later in the database.
 
+### Recommended: Upload Smaller Thumbnail Files Too
+
+For each curtain, upload a lightweight image for list/grid screens, for example:
+- `neo_1_thumb.jpg`
+- `classic_1_thumb.jpg`
+- `hitech_1_thumb.jpg`
+
+The app will use `thumbnail_path` in the catalog and calculator picker, while detail/fullscreen still use `image_path`.
+
 ---
 
 ## Step 4: Get API Credentials
@@ -76,11 +95,17 @@ This creates the `curtain_styles` table with sample data.
 ```env
 SUPABASE_URL=https://xxxxxxxxxxxxx.supabase.co
 SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+# Optional: point image traffic to Cloudflare R2 or another CDN
+IMAGE_CDN_BASE_URL=https://cdn.example.com/
 ```
 
 3. Save the file
 
 > **Security Note:** `.env` is in `.gitignore` so your credentials won't be committed to Git.
+
+> **Image Hosting Note:** If `IMAGE_CDN_BASE_URL` is set, the app will load `image_path` and `thumbnail_path` from that base URL first, and only fall back to Supabase Storage when it is empty.
+
+> **Cloudflare R2 Guide:** See [`CLOUDFLARE_R2_SETUP.md`](file:///Users/macbook/StudioProjects/curtainapp/CLOUDFLARE_R2_SETUP.md) if you want to move image traffic off Supabase.
 
 ---
 
@@ -109,6 +134,7 @@ The app should:
 **1. Upload Image**
 - Storage → `curtain-images` → Upload file
 - Example: `modern_minimal.jpg`
+- Optional thumbnail: `modern_minimal_thumb.jpg`
 
 **2. Add Database Entry**
 - Go to **Table Editor** → `curtain_styles`
@@ -119,8 +145,9 @@ The app should:
   name: Modern Minimal
   description: Clean lines with contemporary style
   image_path: modern_minimal.jpg
+  thumbnail_path: modern_minimal_thumb.jpg
   price_usd: 28.00
-  category: Modern
+  catalog_id: 1
   sort_order: 9
   ```
 - Click **Save**
@@ -146,7 +173,8 @@ The app should:
 
 1. Upload new image to Storage → `curtain-images`
 2. In Table Editor, update `image_path` to new filename
-3. Old image can be deleted from Storage
+3. If you made a smaller grid image, update `thumbnail_path` too
+4. Old image can be deleted from Storage
 
 ---
 
@@ -165,8 +193,9 @@ curtain_styles
 ├── name             (TEXT)      - Display name
 ├── description      (TEXT)      - Product description
 ├── image_path       (TEXT)      - Filename in Storage
+├── thumbnail_path   (TEXT)      - Optional smaller grid/picker image
 ├── price_usd        (DECIMAL)   - Price in USD
-├── category         (TEXT)      - Style category
+├── catalog_id       (BIGINT)    - Linked catalog
 ├── sort_order       (INTEGER)   - Display order
 ├── created_at       (TIMESTAMP) - Auto-generated
 └── updated_at       (TIMESTAMP) - Auto-generated
@@ -185,6 +214,7 @@ curtain_styles
 - ✅ Verify bucket name is `curtain-images` (exact spelling)
 - ✅ Bucket must be **Public**
 - ✅ Check `image_path` in database matches uploaded filename
+- ✅ If `thumbnail_path` is set, verify that file also exists in Storage
 
 ### Build errors
 - Run: `flutter clean && flutter pub get`

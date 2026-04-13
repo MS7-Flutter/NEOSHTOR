@@ -3,7 +3,8 @@ import 'package:google_fonts/google_fonts.dart';
 
 // Custom Top SnackBar Helper with Animations
 class TopSnackBar {
-  static void show(BuildContext context, {
+  static void show(
+    BuildContext context, {
     required String title,
     required String subtitle,
     required Color color,
@@ -26,11 +27,23 @@ class TopSnackBar {
   }
 
   static void success(BuildContext context, String title, String subtitle) {
-    show(context, title: title, subtitle: subtitle, color: const Color(0xFF2ECC71), icon: Icons.check_circle);
+    show(
+      context,
+      title: title,
+      subtitle: subtitle,
+      color: const Color(0xFF2ECC71),
+      icon: Icons.check_circle,
+    );
   }
 
   static void error(BuildContext context, String title, String subtitle) {
-    show(context, title: title, subtitle: subtitle, color: Colors.red, icon: Icons.error);
+    show(
+      context,
+      title: title,
+      subtitle: subtitle,
+      color: Colors.red,
+      icon: Icons.error,
+    );
   }
 }
 
@@ -53,7 +66,8 @@ class _AnimatedTopSnackBar extends StatefulWidget {
   State<_AnimatedTopSnackBar> createState() => _AnimatedTopSnackBarState();
 }
 
-class _AnimatedTopSnackBarState extends State<_AnimatedTopSnackBar> with SingleTickerProviderStateMixin {
+class _AnimatedTopSnackBarState extends State<_AnimatedTopSnackBar>
+    with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<Offset> _slideAnimation;
   late Animation<double> _fadeAnimation;
@@ -114,17 +128,20 @@ class _AnimatedTopSnackBarState extends State<_AnimatedTopSnackBar> with SingleT
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    widget.color.withOpacity(0.95),
-                    widget.color.withOpacity(0.85),
+                    widget.color.withValues(alpha: 0.95),
+                    widget.color.withValues(alpha: 0.85),
                   ],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: Colors.white.withOpacity(0.3), width: 1.5),
+                border: Border.all(
+                  color: Colors.white.withValues(alpha: 0.3),
+                  width: 1.5,
+                ),
                 boxShadow: [
                   BoxShadow(
-                    color: widget.color.withOpacity(0.4),
+                    color: widget.color.withValues(alpha: 0.4),
                     blurRadius: 24,
                     offset: const Offset(0, 8),
                     spreadRadius: 2,
@@ -136,7 +153,7 @@ class _AnimatedTopSnackBarState extends State<_AnimatedTopSnackBar> with SingleT
                   Container(
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.25),
+                      color: Colors.white.withValues(alpha: 0.25),
                       shape: BoxShape.circle,
                     ),
                     child: Icon(widget.icon, color: Colors.white, size: 24),
@@ -159,7 +176,7 @@ class _AnimatedTopSnackBarState extends State<_AnimatedTopSnackBar> with SingleT
                         Text(
                           widget.subtitle,
                           style: GoogleFonts.inter(
-                            color: Colors.white.withOpacity(0.85),
+                            color: Colors.white.withValues(alpha: 0.85),
                             fontWeight: FontWeight.w500,
                             fontSize: 13,
                           ),

@@ -11,7 +11,8 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderStateMixin {
+class _SplashScreenState extends State<SplashScreen>
+    with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _fadeAnimation;
   late Animation<double> _scaleAnimation;
@@ -20,22 +21,28 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(duration: const Duration(milliseconds: 1500), vsync: this);
-    
-    _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(CurvedAnimation(
+    _controller = AnimationController(
+        duration: const Duration(milliseconds: 1500), vsync: this);
+
+    _fadeAnimation =
+        Tween<double>(begin: 0.0, end: 1.0).animate(CurvedAnimation(
       parent: _controller,
       curve: const Interval(0.0, 0.8, curve: Curves.easeOut),
     ));
 
-    _scaleAnimation = Tween<double>(begin: 0.95, end: 1.0).animate(CurvedAnimation(
+    _scaleAnimation =
+        Tween<double>(begin: 0.95, end: 1.0).animate(CurvedAnimation(
       parent: _controller,
       curve: const Interval(0.0, 1.0, curve: Curves.easeOutCubic),
     ));
 
-    _slideAnimation = Tween<Offset>(begin: const Offset(0, 0.1), end: Offset.zero).animate(CurvedAnimation(
-      parent: _controller,
-      curve: const Interval(0.4, 1.0, curve: Curves.easeOutCubic),
-    ));
+    _slideAnimation =
+        Tween<Offset>(begin: const Offset(0, 0.1), end: Offset.zero).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: const Interval(0.4, 1.0, curve: Curves.easeOutCubic),
+      ),
+    );
 
     _controller.forward();
 
@@ -115,7 +122,9 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                         style: TextStyle(
                           fontSize: 48,
                           fontWeight: FontWeight.bold,
-                          color: colors.brightness == Brightness.light ? const Color(0xFF293656) : const Color(0xFFFCCAA7),
+                          color: colors.brightness == Brightness.light
+                              ? const Color(0xFF293656)
+                              : const Color(0xFFFCCAA7),
                           letterSpacing: 4,
                         ),
                       ),
@@ -124,7 +133,9 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                         loc.t('home_decor'),
                         style: TextStyle(
                           fontSize: 18,
-                          color: colors.brightness == Brightness.light ? const Color(0xFF293656).withOpacity(0.7) : const Color(0xFFFCCAA7).withOpacity(0.7),
+                          color: colors.brightness == Brightness.light
+                              ? const Color(0xFF293656).withValues(alpha: 0.7)
+                              : const Color(0xFFFCCAA7).withValues(alpha: 0.7),
                           letterSpacing: 1.5,
                         ),
                       ),

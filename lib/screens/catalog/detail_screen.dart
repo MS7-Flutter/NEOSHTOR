@@ -154,38 +154,46 @@ class DetailScreen extends StatelessWidget {
                   Material(
                     color: Colors.transparent,
                     child: InkWell(
-                      onTap: () =>
-                          _openFullscreenImage(context, previewImageProvider),
+                      onTap: previewImageProvider == null
+                          ? null
+                          : () => _openFullscreenImage(
+                                context,
+                                previewImageProvider,
+                              ),
                       child: Hero(
                         tag: _imageHeroTag,
                         child: CurtainImage(
+                          imageUrl: style.imageUrl,
                           imageProvider: previewImageProvider,
                           iconSize: 80,
                         ),
                       ),
                     ),
                   ),
-                  Positioned(
-                    right: 18,
-                    bottom: 42,
-                    child: Material(
-                      color: Colors.black.withValues(alpha: 0.34),
-                      borderRadius: BorderRadius.circular(14),
-                      child: InkWell(
-                        onTap: () =>
-                            _openFullscreenImage(context, previewImageProvider),
+                  if (previewImageProvider != null)
+                    Positioned(
+                      right: 18,
+                      bottom: 42,
+                      child: Material(
+                        color: Colors.black.withValues(alpha: 0.34),
                         borderRadius: BorderRadius.circular(14),
-                        child: const Padding(
-                          padding: EdgeInsets.all(10),
-                          child: Icon(
-                            Icons.fullscreen_rounded,
-                            color: Colors.white,
-                            size: 24,
+                        child: InkWell(
+                          onTap: () => _openFullscreenImage(
+                            context,
+                            previewImageProvider,
+                          ),
+                          borderRadius: BorderRadius.circular(14),
+                          child: const Padding(
+                            padding: EdgeInsets.all(10),
+                            child: Icon(
+                              Icons.fullscreen_rounded,
+                              color: Colors.white,
+                              size: 24,
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
                 ],
               ),
             ),
@@ -208,7 +216,7 @@ class DetailScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    style.name,
+                    style.getName(languageCode),
                     style: GoogleFonts.montserrat(
                         fontSize: 24,
                         fontWeight: FontWeight.w700,
@@ -260,7 +268,7 @@ class DetailScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    style.description,
+                    style.getDescription(languageCode),
                     style: GoogleFonts.inter(
                         fontSize: 15, color: colors.textSecondary, height: 1.6),
                   ),

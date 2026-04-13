@@ -50,7 +50,7 @@ class CurtainCard extends StatelessWidget {
               fit: StackFit.expand,
               children: [
                 CurtainImage(
-                  imageUrl: style.imageUrl,
+                  imageUrl: style.thumbnailUrl,
                   targetWidth: constraints.maxWidth,
                   targetHeight: constraints.maxHeight,
                 ),
@@ -89,7 +89,7 @@ class CurtainCard extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          style.name,
+                          style.getName(languageCode),
                           style: GoogleFonts.montserrat(
                             color: Colors.white,
                             fontSize: 15,

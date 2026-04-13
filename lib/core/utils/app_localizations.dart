@@ -5,94 +5,14 @@ class AppLocalizations {
 
   AppLocalizations(this.languageCode);
 
+  static const String fallbackLanguageCode = 'uz';
+  static const List<String> supportedLanguageCodes = ['uz', 'ru'];
+  static const Map<String, String> languageLabels = {
+    'uz': '🇺🇿 O\'zbek',
+    'ru': '🇷🇺 Русский',
+  };
+
   static final Map<String, Map<String, String>> _translations = {
-    'en': {
-      'app_title': 'NeoShtor',
-      'home_decor': 'Professional Curtain Design',
-      'explore_styles': 'Explore Curtain Styles',
-      'explore_subtitle': 'Browse our collection of classic, modern, and luxury designs',
-      'calculate_needs': 'Calculate Your Needs',
-      'calculate_subtitle': 'Measure and calculate fabric requirements with pricing',
-      'get_started': 'Get Started',
-      'get_started_subtitle': 'Find the perfect curtains for your space',
-      'next': 'Next',
-      'catalog': 'Catalog',
-      'calculate': 'Calculate',
-      'saved': 'Saved',
-      'settings': 'Settings',
-      'curtain_catalog': 'Curtain Catalog',
-      'explore_premium': 'Explore our premium collection',
-      'all': 'All',
-      'neoclassic': 'Neoclassic',
-      'classic': 'Classic',
-      'hitech': 'Hi-Tech',
-      'luxury': 'Luxury',
-      'description': 'Description',
-      'features': 'Features',
-      'curtain_calculator': 'Curtain Calculator',
-      'calculator_subtitle': 'Calculate fabric requirements and costs',
-      'select_style': 'Select Style',
-      'choose_style': 'Choose a curtain style',
-      'window_measurements': 'Window Measurements',
-      'window_width': 'Window Width (meters)',
-      'window_height': 'Window Height (meters)',
-      'fullness_coefficient': 'Fullness Coefficient',
-      'fullness_hint': '2.0 (standard)',
-      'fullness_info': 'Fullness: 1.5 = Light, 2.0 = Standard, 2.5 = Full',
-      'results': 'Results',
-      'total_fabric': 'Total Fabric',
-      'price_per_meter': 'Price per meter',
-      'total_cost': 'Grand Total Cost',
-      'save_calculation': 'Save Calculation',
-      'no_saved': 'No saved calculations yet',
-      'go_calculator': 'Go to Calculator to create and save',
-      'saved_calculations': 'Saved Calculations',
-      'settings_title': 'Settings',
-      'contact_us': 'Contact Us',
-      'my_calculations': 'My Calculations',
-      'language_settings': 'Language',
-      'about': 'About',
-      'clear_all_data': 'Clear All Data',
-      'delete_saved': 'Delete',
-      'cancel': 'Cancel',
-      'save': 'Save',
-      'fullness_saved': '✓ Default fullness saved',
-      'language_saved': '✓ Language updated',
-      'clear_data_title': 'Clear all data?',
-      'clear_data_message': 'This will remove all saved calculations',
-      'clear_all': 'Clear All',
-      'all_data_cleared': 'All data cleared',
-      'calculation_saved': '✓ Saved!',
-      'calculation_deleted': 'Calculation deleted',
-      'calculate_first': 'Please enter measurements',
-      'search_curtains': 'Search curtains...',
-      'search_designs': 'Search designs',
-      'version': 'Version 1.0.0',
-      'light_airy': '1.0-1.7: Light & Airy (Tulle)',
-      'standard': '1.8-2.2: Standard',
-      'full_luxurious': '2.3-3.0: Full & Luxurious',
-      'today': 'Today',
-      'yesterday': 'Yesterday',
-      'days_ago': 'days ago',
-      'window_size': 'Window Size',
-      'fullness': 'Fullness',
-      'select_language': 'Select Language',
-      'neoclassic_desc': 'Timeless design with ornate details and luxurious fabrics',
-      'classic_desc': 'Traditional patterns with timeless appeal',
-      'hitech_desc': 'Sleek, minimalist design with smart fabric technology',
-      'baroque_desc': 'Opulent baroque style with rich textures',
-      'contemporary_desc': 'Clean lines with modern aesthetic',
-      'victorian_desc': 'Classic Victorian era inspired designs',
-      'artdeco_desc': 'Bold geometric patterns and metallic accents',
-      'industrial_desc': 'Raw textures with urban appeal',
-      'enter_measurements_first': 'Enter measurements first',
-      'language_updated': 'Language updated',
-      'dark_mode': 'Dark Mode',
-      'light_mode': 'Light Mode',
-      // Multi-Curtain
-      'add_curtain': 'Add another curtain',
-      'curtain': 'Curtain',
-    },
     'ru': {
       'app_title': 'NeoShtor',
       'home_decor': 'Профессиональный Дизайн',
@@ -129,8 +49,12 @@ class AppLocalizations {
       'results': 'Результаты',
       'total_fabric': 'Всего Ткани',
       'price_per_meter': 'Цена за метр',
+      'priced_by_height': 'Расчет по высоте',
+      'priced_by_width_plain': 'Расчет по ширине',
+      'priced_by_width': 'Расчет по ширине x3',
       'total_cost': 'Общая Стоимость',
       'save_calculation': 'Сохранить',
+      'no_saved': 'Сохраненных расчетов пока нет',
       'go_calculator': 'Перейдите в Калькулятор',
       'saved_calculations': 'Сохраненные Расчеты',
       'settings_title': 'Настройки',
@@ -224,6 +148,9 @@ class AppLocalizations {
       'results': 'Natijalar',
       'total_fabric': 'Jami',
       'price_per_meter': 'Metr narxi',
+      'priced_by_height': 'Balandlik bo\'yicha hisob',
+      'priced_by_width_plain': 'Kenglik bo\'yicha hisob',
+      'priced_by_width': 'Kenglik bo\'yicha hisob x3',
       'total_cost': 'Umumiy, Hammasi',
       'save_calculation': 'Saqlash',
       'no_saved': 'Yo\'q',
@@ -285,7 +212,19 @@ class AppLocalizations {
     },
   };
 
-  String t(String key) => _translations[languageCode]?[key] ?? _translations['en']![key]!;
+  static String normalizeLanguageCode(String? code) {
+    if (supportedLanguageCodes.contains(code)) {
+      return code!;
+    }
+
+    return fallbackLanguageCode;
+  }
+
+  String t(String key) {
+    final normalizedCode = normalizeLanguageCode(languageCode);
+    return _translations[normalizedCode]?[key] ??
+        _translations[fallbackLanguageCode]![key]!;
+  }
 }
 
 class AppLocale extends InheritedWidget {
@@ -303,10 +242,12 @@ class AppLocale extends InheritedWidget {
 
   static AppLocale of(BuildContext context) {
     final locale = context.dependOnInheritedWidgetOfExactType<AppLocale>();
-    assert(locale != null, 'AppLocale not found. Wrap your app with AppLocale.');
+    assert(
+        locale != null, 'AppLocale not found. Wrap your app with AppLocale.');
     return locale!;
   }
 
   @override
-  bool updateShouldNotify(AppLocale oldWidget) => languageCode != oldWidget.languageCode;
+  bool updateShouldNotify(AppLocale oldWidget) =>
+      languageCode != oldWidget.languageCode;
 }

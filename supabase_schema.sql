@@ -28,6 +28,7 @@ CREATE TABLE curtain_styles (
   name TEXT NOT NULL,
   description TEXT NOT NULL,
   image_path TEXT NOT NULL,      -- e.g., 'neo_1.jpg'
+  thumbnail_path TEXT,           -- optional smaller catalog image, e.g. 'neo_1_thumb.jpg'
   price_usd DECIMAL(10,2) NOT NULL,
   is_active BOOLEAN DEFAULT true,
   sort_order INTEGER DEFAULT 0,
@@ -52,8 +53,17 @@ INSERT INTO catalogs (name, sort_order) VALUES
 ('{"en": "Luxury", "ru": "Люкс", "uz": "Hashamat"}', 4);
 
 -- Insert Curtains (Note: Assuming catalog IDs 1, 2, 3, 4 are generated in order)
-INSERT INTO curtain_styles (id, catalog_id, name, description, image_path, price_usd, sort_order) VALUES
-('neo_1', 1, 'Neoclassic Elegance', 'Timeless design with ornate details', 'neo_1.jpg', 25.00, 1),
-('classic_1', 2, 'Classic Traditional', 'Traditional patterns with timeless appeal', 'classic_1.jpg', 18.00, 1),
-('hitech_1', 3, 'Hi-Tech Modern', 'Sleek, minimalist design', 'hitech_1.jpg', 30.00, 1),
-('baroque_1', 4, 'Baroque Luxury', 'Opulent baroque style', 'baroque_1.jpg', 35.00, 1);
+INSERT INTO curtain_styles (
+  id,
+  catalog_id,
+  name,
+  description,
+  image_path,
+  thumbnail_path,
+  price_usd,
+  sort_order
+) VALUES
+('neo_1', 1, 'Neoclassic Elegance', 'Timeless design with ornate details', 'neo_1.jpg', null, 25.00, 1),
+('classic_1', 2, 'Classic Traditional', 'Traditional patterns with timeless appeal', 'classic_1.jpg', null, 18.00, 1),
+('hitech_1', 3, 'Hi-Tech Modern', 'Sleek, minimalist design', 'hitech_1.jpg', null, 30.00, 1),
+('baroque_1', 4, 'Baroque Luxury', 'Opulent baroque style', 'baroque_1.jpg', null, 35.00, 1);

@@ -15,7 +15,6 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
-
   Future<void> _showLanguageDialog() async {
     final locale = AppLocale.of(context);
     final loc = AppLocalizations(locale.languageCode);
@@ -26,33 +25,48 @@ class _SettingsScreenState extends State<SettingsScreen> {
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: colors.cardBg,
-        title: Text(loc.t('select_language'), style: TextStyle(color: colors.textPrimary)),
+        title: Text(loc.t('select_language'),
+            style: TextStyle(color: colors.textPrimary)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
-          children: [
-            _buildLanguageOption('🇬🇧 English', 'en', colors),
-            const SizedBox(height: 10),
-            _buildLanguageOption('🇷🇺 Русский', 'ru', colors),
-            const SizedBox(height: 10),
-            _buildLanguageOption('🇺🇿 O\'zbek', 'uz', colors),
-          ],
+          children: AppLocalizations.supportedLanguageCodes
+              .map(
+                (code) => Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: _buildLanguageOption(
+                    AppLocalizations.languageLabels[code] ?? code,
+                    code,
+                    colors,
+                  ),
+                ),
+              )
+              .toList(),
         ),
       ),
     );
   }
 
-  Widget _buildLanguageOption(String label, String code, AppColorScheme colors) {
+  Widget _buildLanguageOption(
+      String label, String code, AppColorScheme colors) {
     final locale = AppLocale.of(context);
     return ListTile(
       title: Text(label, style: TextStyle(color: colors.textPrimary)),
-      tileColor: locale.languageCode == code ? colors.secondary.withOpacity(0.3) : Colors.transparent,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10), side: BorderSide(color: locale.languageCode == code ? colors.secondary : Colors.transparent)),
+      tileColor: locale.languageCode == code
+          ? colors.secondary.withValues(alpha: 0.3)
+          : Colors.transparent,
+      shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10),
+          side: BorderSide(
+              color: locale.languageCode == code
+                  ? colors.secondary
+                  : Colors.transparent)),
       onTap: () {
         locale.setLanguage(code);
         Navigator.pop(context);
 
         final loc = AppLocalizations(code);
-        TopSnackBar.success(context, loc.t('language_saved'), loc.t('language_updated'));
+        TopSnackBar.success(
+            context, loc.t('language_saved'), loc.t('language_updated'));
       },
     );
   }
@@ -71,7 +85,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             backgroundColor: ThemeProvider.of(context).colors.secondary,
-            content: Text('${AppLocalizations(AppLocale.of(context).languageCode).t('contact_us')}: $phoneNumber'),
+            content: Text(
+                '${AppLocalizations(AppLocale.of(context).languageCode).t('contact_us')}: $phoneNumber'),
           ),
         );
       }
@@ -84,6 +99,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final loc = AppLocalizations(locale.languageCode);
     final theme = ThemeProvider.of(context);
     final colors = theme.colors;
+    final footerBottomSpacing = MediaQuery.paddingOf(context).bottom + 128;
 
     return CustomScrollView(
       slivers: [
@@ -99,20 +115,24 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         padding: const EdgeInsets.all(22),
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
-                            colors: [colors.secondary.withOpacity(0.85), colors.accent.withOpacity(0.8)],
+                            colors: [
+                              colors.secondary.withValues(alpha: 0.85),
+                              colors.accent.withValues(alpha: 0.8)
+                            ],
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
                           ),
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(
-                              color: colors.secondary.withOpacity(0.35),
+                              color: colors.secondary.withValues(alpha: 0.35),
                               blurRadius: 20,
                               offset: const Offset(0, 6),
                             ),
                           ],
                         ),
-                        child: Icon(Icons.settings_rounded, size: 52, color: colors.textPrimary),
+                        child: Icon(Icons.settings_rounded,
+                            size: 52, color: colors.textPrimary),
                       ),
                       const SizedBox(height: 18),
                       Text(
@@ -129,8 +149,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 const SizedBox(height: 36),
                 _buildThemeToggle(loc, theme, colors),
-                _buildOption(Icons.language_rounded, loc.t('language_settings'), locale.languageCode.toUpperCase(), _showLanguageDialog, colors),
-                _buildOption(Icons.phone_rounded, loc.t('contact_us'), '+998 98 123 00 94', () => _makePhoneCall('+998981230094'), colors),
+                _buildOption(
+                    Icons.language_rounded,
+                    loc.t('language_settings'),
+                    locale.languageCode.toUpperCase(),
+                    _showLanguageDialog,
+                    colors),
+                _buildOption(
+                    Icons.phone_rounded,
+                    loc.t('contact_us'),
+                    '+998 98 123 00 94',
+                    () => _makePhoneCall('+998981230094'),
+                    colors),
               ],
             ),
           ),
@@ -138,7 +168,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         SliverFillRemaining(
           hasScrollBody: false,
           child: Padding(
-            padding: const EdgeInsets.only(bottom: 120),
+            padding: EdgeInsets.only(bottom: footerBottomSpacing),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
@@ -148,7 +178,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   style: GoogleFonts.montserrat(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
-                    color: colors.textSecondary.withOpacity(0.4),
+                    color: colors.textSecondary.withValues(alpha: 0.4),
                     letterSpacing: 4,
                   ),
                 ),
@@ -158,7 +188,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   style: GoogleFonts.inter(
                     fontSize: 11,
                     fontWeight: FontWeight.w500,
-                    color: colors.textSecondary.withOpacity(0.3),
+                    color: colors.textSecondary.withValues(alpha: 0.3),
                     letterSpacing: 0.5,
                   ),
                 ),
@@ -171,7 +201,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
-  Widget _buildThemeToggle(AppLocalizations loc, ThemeProvider theme, AppColorScheme colors) {
+  Widget _buildThemeToggle(
+      AppLocalizations loc, ThemeProvider theme, AppColorScheme colors) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Container(
@@ -179,19 +210,26 @@ class _SettingsScreenState extends State<SettingsScreen> {
         decoration: BoxDecoration(
           color: colors.cardBg,
           borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: colors.secondary.withOpacity(0.12)),
-          boxShadow: [BoxShadow(color: colors.primary.withOpacity(0.06), blurRadius: 10, offset: const Offset(0, 4))],
+          border: Border.all(color: colors.secondary.withValues(alpha: 0.12)),
+          boxShadow: [
+            BoxShadow(
+                color: colors.primary.withValues(alpha: 0.06),
+                blurRadius: 10,
+                offset: const Offset(0, 4))
+          ],
         ),
         child: Row(
           children: [
             Container(
               padding: const EdgeInsets.all(11),
               decoration: BoxDecoration(
-                color: colors.secondary.withOpacity(0.15),
+                color: colors.secondary.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(14),
               ),
               child: Icon(
-                theme.isDarkMode ? Icons.dark_mode_rounded : Icons.light_mode_rounded,
+                theme.isDarkMode
+                    ? Icons.dark_mode_rounded
+                    : Icons.light_mode_rounded,
                 color: colors.secondary,
                 size: 24,
               ),
@@ -216,10 +254,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
             Switch(
               value: theme.isDarkMode,
               onChanged: (_) => theme.toggleTheme(),
-              activeColor: colors.secondary,
-              activeTrackColor: colors.secondary.withOpacity(0.3),
-              inactiveThumbColor: colors.textSecondary.withOpacity(0.5),
-              inactiveTrackColor: colors.primary.withOpacity(0.1),
+              activeThumbColor: colors.secondary,
+              activeTrackColor: colors.secondary.withValues(alpha: 0.3),
+              inactiveThumbColor: colors.textSecondary.withValues(alpha: 0.5),
+              inactiveTrackColor: colors.primary.withValues(alpha: 0.1),
             ),
           ],
         ),
@@ -227,7 +265,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
-  Widget _buildOption(IconData icon, String title, String subtitle, VoidCallback onTap, AppColorScheme colors) {
+  Widget _buildOption(IconData icon, String title, String subtitle,
+      VoidCallback onTap, AppColorScheme colors) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Material(
@@ -240,15 +279,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
             decoration: BoxDecoration(
               color: colors.cardBg,
               borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: colors.secondary.withOpacity(0.12)),
-              boxShadow: [BoxShadow(color: colors.primary.withOpacity(0.06), blurRadius: 10, offset: const Offset(0, 4))],
+              border:
+                  Border.all(color: colors.secondary.withValues(alpha: 0.12)),
+              boxShadow: [
+                BoxShadow(
+                    color: colors.primary.withValues(alpha: 0.06),
+                    blurRadius: 10,
+                    offset: const Offset(0, 4))
+              ],
             ),
             child: Row(
               children: [
                 Container(
                   padding: const EdgeInsets.all(11),
                   decoration: BoxDecoration(
-                    color: colors.secondary.withOpacity(0.15),
+                    color: colors.secondary.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Icon(icon, color: colors.secondary, size: 24),
@@ -281,7 +326,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ],
                   ),
                 ),
-                Icon(Icons.arrow_forward_ios_rounded, color: colors.textSecondary.withOpacity(0.45), size: 16),
+                Icon(Icons.arrow_forward_ios_rounded,
+                    color: colors.textSecondary.withValues(alpha: 0.45),
+                    size: 16),
               ],
             ),
           ),

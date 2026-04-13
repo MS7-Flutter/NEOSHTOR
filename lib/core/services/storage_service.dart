@@ -23,7 +23,7 @@ class StorageService {
 
   static Future<String> getLanguage() async {
     final prefs = await SharedPreferences.getInstance();
-    return prefs.getString(_languageKey) ?? 'en';
+    return prefs.getString(_languageKey) ?? 'uz';
   }
 
   static Future<void> setIsDarkMode(bool isDark) async {
